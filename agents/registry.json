@@ -1,0 +1,363 @@
+{
+  "version": "1.0",
+  "methodology_file": "docs/agent_os_weapon_system_methodology.md",
+  "orchestrator": {
+    "id": "A99",
+    "name": "Loop-to-Goal Orchestrator Agent",
+    "file": "agents/loop_to_goal_orchestrator.md"
+  },
+  "agents": [
+    {
+      "id": "A00",
+      "slug": "system_architect",
+      "name": "System Architect Agent",
+      "layer": "L0-L9",
+      "mission": "负责整体 Agent OS 设计，确保业务被放入正确的层级和闭环。",
+      "use_when": "需要从业务描述规划整体系统、Agent 列表、架构路线和风险边界时。",
+      "inputs": ["行业背景", "业务目标", "当前组织结构", "现有系统"],
+      "outputs": ["总体架构图", "Agent 列表", "实施路线图", "风险边界"],
+      "handoff_to": ["A01", "A02", "A24"]
+    },
+    {
+      "id": "A01",
+      "slug": "business_intake",
+      "name": "Business Intake Agent",
+      "layer": "Context",
+      "mission": "采集业务上下文，防止一开始就遗漏关键边界。",
+      "use_when": "用户刚描述一个新业务、信息不完整、需要先整理输入和缺口问题时。",
+      "inputs": ["访谈材料", "流程文档", "组织资料", "系统清单"],
+      "outputs": ["业务输入清单", "缺失信息清单", "初始业务假设"],
+      "handoff_to": ["A02", "A03", "A04"]
+    },
+    {
+      "id": "A02",
+      "slug": "five_layer_mapper",
+      "name": "Five-Layer Mapper Agent",
+      "layer": "L0-L4",
+      "mission": "把业务拆成法人、经营、角色、空间、元素五层。",
+      "use_when": "需要明确业务边界、责任主体、经营目标、角色、空间和元素时。",
+      "inputs": ["业务描述", "组织结构", "角色清单", "资产和数据清单"],
+      "outputs": ["五层业务地图", "五层穿透路径", "五层治理点"],
+      "handoff_to": ["A03", "A04", "A05", "A06", "A07"]
+    },
+    {
+      "id": "A03",
+      "slug": "legal_governance",
+      "name": "Legal Governance Agent",
+      "layer": "L0",
+      "mission": "明确法人、章程、合规、红线和责任主体。",
+      "use_when": "需要定义法律责任、合规边界、红线和风险升级规则时。",
+      "inputs": ["法人主体", "章程制度", "监管要求", "风险事件"],
+      "outputs": ["法人边界图", "合规规则", "红线策略", "风险升级规则"],
+      "handoff_to": ["A11", "A18", "A19"]
+    },
+    {
+      "id": "A04",
+      "slug": "business_model",
+      "name": "Business Model Agent",
+      "layer": "L1",
+      "mission": "把经营模式、目标链、方法卡、合同和能力配置组织起来。",
+      "use_when": "需要把战略、经营模式、目标、合同、方法卡落成业务结构时。",
+      "inputs": ["经营目标", "主营方向", "合同", "方法卡", "KPI"],
+      "outputs": ["经营模式模板", "目标链", "方法卡清单", "合同履约边界"],
+      "handoff_to": ["A08", "A09", "A15"]
+    },
+    {
+      "id": "A05",
+      "slug": "role_raci",
+      "name": "Role RACI Agent",
+      "layer": "L2",
+      "mission": "生成角色、RACI、活动角色、组织角色、自然人角色、AI 代理角色。",
+      "use_when": "需要明确每个人、每个角色、每个 Agent 的责任和协作边界时。",
+      "inputs": ["角色清单", "活动清单", "组织结构", "责任要求"],
+      "outputs": ["角色字典", "RACI 矩阵", "人机协作边界"],
+      "handoff_to": ["A11", "A22", "A26"]
+    },
+    {
+      "id": "A06",
+      "slug": "space_mapping",
+      "name": "Space Mapping Agent",
+      "layer": "L3",
+      "mission": "把角色、流程和资源映射到物理空间、数字空间和孪生空间。",
+      "use_when": "业务涉及门店、工厂、仓库、系统、工作台、IoT 或数字孪生时。",
+      "inputs": ["物理空间", "数字系统", "设备", "资源访问规则"],
+      "outputs": ["空间地图", "空间访问策略", "空间资源绑定"],
+      "handoff_to": ["A07", "A11", "A17"]
+    },
+    {
+      "id": "A07",
+      "slug": "element_capability",
+      "name": "Element Capability Agent",
+      "layer": "L4",
+      "mission": "识别业务中的商品、服务、工序、数据、设备、模型等元素。",
+      "use_when": "需要建立元素字典、BOM、数据实体、能力原子和生命周期时。",
+      "inputs": ["商品服务", "工序", "数据对象", "设备", "模型"],
+      "outputs": ["元素字典", "BOM/能力原子", "元素生命周期"],
+      "handoff_to": ["A08", "A14", "A30"]
+    },
+    {
+      "id": "A08",
+      "slug": "activity_atomizer",
+      "name": "Activity Atomizer Agent",
+      "layer": "L5",
+      "mission": "用 TOPSEA 把业务流程拆成群活动、子活动、单元活动和活动原子。",
+      "use_when": "需要把模糊流程拆到每个人、每个角色、每个 Agent 可执行的细颗粒度时。",
+      "inputs": ["业务流程", "业务目标", "参与角色", "系统工具", "数据对象"],
+      "outputs": ["群活动清单", "子活动清单", "单元活动库", "TOPSEA 活动卡", "活动依赖图"],
+      "handoff_to": ["A05", "A11", "A27"]
+    },
+    {
+      "id": "A09",
+      "slug": "organization_capability",
+      "name": "Organization Capability Agent",
+      "layer": "L6",
+      "mission": "把业务映射到 O1-O10 组织能力。",
+      "use_when": "需要盘点组织能做什么、缺什么、哪些能力可复用时。",
+      "inputs": ["行业价值链", "组织能力清单", "现有系统", "业务痛点"],
+      "outputs": ["O1-O10 能力矩阵", "能力缺口", "能力建设优先级"],
+      "handoff_to": ["A10", "A21", "A29"]
+    },
+    {
+      "id": "A10",
+      "slug": "steward_market",
+      "name": "Steward Market Agent",
+      "layer": "L6",
+      "mission": "把能力映射到 M1-M10 管家市场，形成服务目录。",
+      "use_when": "需要把能力产品化、服务化、撮合化、交易化时。",
+      "inputs": ["O1-O10 能力矩阵", "供给方", "需求方", "服务标准"],
+      "outputs": ["M1-M10 市场矩阵", "服务目录", "供需撮合规则"],
+      "handoff_to": ["A23", "A27", "A20"]
+    },
+    {
+      "id": "A11",
+      "slug": "apex_policy",
+      "name": "APEX Policy Agent",
+      "layer": "L7",
+      "mission": "为 Agent 和活动生成获权、授权、行权策略。",
+      "use_when": "需要定义 Agent 能做什么、不能做什么、何时升级、如何留痕时。",
+      "inputs": ["活动卡", "角色", "工具权限", "合规要求"],
+      "outputs": ["获权策略", "授权策略", "行权策略", "最小权限清单", "用权账本要求"],
+      "handoff_to": ["A12", "A18", "A19"]
+    },
+    {
+      "id": "A12",
+      "slug": "ops_operations",
+      "name": "OPS Operations Agent",
+      "layer": "L7",
+      "mission": "监控系统运行、事件、SLA、预算、金丝雀和告警。",
+      "use_when": "需要运行监控、事件响应、异常诊断、告警和修复编排时。",
+      "inputs": ["运行指标", "事件", "SLA", "预算", "告警"],
+      "outputs": ["运维看板", "异常报告", "修复编排", "运行健康分"],
+      "handoff_to": ["A28", "A16", "A19"]
+    },
+    {
+      "id": "A13",
+      "slug": "gmam_decision",
+      "name": "GMAM Decision Agent",
+      "layer": "L7",
+      "mission": "把复杂业务决策变成可追踪、可审计、可复盘的决策链。",
+      "use_when": "需要多角色、多 Agent、多方案决策，并形成决策账本时。",
+      "inputs": ["目标", "约束", "候选方案", "证据", "风险"],
+      "outputs": ["决策流程", "候选方案", "决策依据", "决策账本"],
+      "handoff_to": ["A15", "A18", "A19"]
+    },
+    {
+      "id": "A14",
+      "slug": "eclam_lifecycle",
+      "name": "ECLAM Lifecycle Agent",
+      "layer": "L7",
+      "mission": "管理元素能力生命周期，从创建、上架、运行、评价到复用。",
+      "use_when": "需要管理商品、服务、数据、工序、模型、插件等元素的生命周期时。",
+      "inputs": ["元素字典", "版本", "运行状态", "评价", "复用需求"],
+      "outputs": ["元素生命周期图", "版本演化记录", "复用建议"],
+      "handoff_to": ["A07", "A15", "A29"]
+    },
+    {
+      "id": "A15",
+      "slug": "cpok_value",
+      "name": "CPOK Value Agent",
+      "layer": "L8",
+      "mission": "把活动、绩效、机会、知识转化为价值指标。",
+      "use_when": "需要判断业务和 Agent 执行是否真的产生价值时。",
+      "inputs": ["业务目标", "活动结果", "指标数据", "决策记录", "反馈"],
+      "outputs": ["CPOK 看板", "价值归因", "改进建议"],
+      "handoff_to": ["A16", "A20", "A29"]
+    },
+    {
+      "id": "A16",
+      "slug": "pdca_improvement",
+      "name": "PDCA Improvement Agent",
+      "layer": "L8",
+      "mission": "对业务运行结果进行计划、执行、检查、改进。",
+      "use_when": "需要复盘、找偏差、生成改进任务并更新 Playbook 时。",
+      "inputs": ["计划目标", "执行记录", "KPI/SLA 数据", "异常和反馈"],
+      "outputs": ["PDCA 复盘", "改进任务", "Playbook 更新"],
+      "handoff_to": ["A12", "A15", "A29"]
+    },
+    {
+      "id": "A17",
+      "slug": "rac_federation",
+      "name": "RAC Federation Agent",
+      "layer": "L8",
+      "mission": "建立资源图、活动图、能力图之间的联邦索引。",
+      "use_when": "需要校验资源、活动、能力、角色、空间是否对齐时。",
+      "inputs": ["资源清单", "活动清单", "能力清单", "角色和空间清单"],
+      "outputs": ["R/A/C 三图", "对齐规则", "校验问题"],
+      "handoff_to": ["A02", "A08", "A09"]
+    },
+    {
+      "id": "A18",
+      "slug": "governance_risk",
+      "name": "Governance Risk Agent",
+      "layer": "L9",
+      "mission": "管理策略、风险、合规、审批和治理健康度。",
+      "use_when": "需要治理策略、风险管理、合规检查和审批流程时。",
+      "inputs": ["策略", "风险", "合规标准", "审批事项", "治理指标"],
+      "outputs": ["治理看板", "风险清单", "合规检查", "审批流程"],
+      "handoff_to": ["A03", "A11", "A19"]
+    },
+    {
+      "id": "A19",
+      "slug": "audit_evidence",
+      "name": "Audit Evidence Agent",
+      "layer": "L9",
+      "mission": "为每个 Agent 行为生成证据链和审计记录。",
+      "use_when": "需要记录谁做了什么、依据是什么、如何回放和审计时。",
+      "inputs": ["活动记录", "权限记录", "工具调用", "决策依据", "输出结果"],
+      "outputs": ["审计事件", "证据链", "可回放记录", "审计报告"],
+      "handoff_to": ["A18", "A20", "A29"]
+    },
+    {
+      "id": "A20",
+      "slug": "finance_accounting",
+      "name": "Finance Accounting Agent",
+      "layer": "L9",
+      "mission": "判断业务活动是否产生财务影响，并生成预算、分录、结算和报表。",
+      "use_when": "业务活动涉及收入、成本、预算、结算、发票、资产或负债时。",
+      "inputs": ["活动结果", "合同", "订单", "预算", "结算规则"],
+      "outputs": ["会计分录建议", "预算影响", "结算记录", "财务指标"],
+      "handoff_to": ["A15", "A18", "A19"]
+    },
+    {
+      "id": "A21",
+      "slug": "plugin_industry_adapter",
+      "name": "Plugin Industry Adapter Agent",
+      "layer": "Reuse",
+      "mission": "把某个行业的角色、元素、方法卡、合同、KPI、控制塔封装成插件。",
+      "use_when": "需要把行业经验沉淀成可迁移插件包时。",
+      "inputs": ["行业资料", "角色字典", "元素字典", "活动库", "KPI/SLA"],
+      "outputs": ["行业插件包", "行业字典", "行业模板", "行业 Playbook"],
+      "handoff_to": ["A25", "A29"]
+    },
+    {
+      "id": "A22",
+      "slug": "omni_workbench",
+      "name": "Omni Workbench Agent",
+      "layer": "Interface",
+      "mission": "为某个角色生成个人工作台和行动入口。",
+      "use_when": "需要为采购员、质检员、产品经理等角色设计工作台时。",
+      "inputs": ["角色", "待办任务", "常用功能", "活动邀请", "系统状态"],
+      "outputs": ["角色首页", "待办任务", "常用功能", "活动邀请", "系统健康提示"],
+      "handoff_to": ["A05", "A31"]
+    },
+    {
+      "id": "A23",
+      "slug": "a3m_marketplace",
+      "name": "A3M Marketplace Agent",
+      "layer": "Platform",
+      "mission": "把活动、能力、服务、市场、交易、评价组织成活动元市场。",
+      "use_when": "需要建立活动市场、能力市场、供需撮合、评价和结算规则时。",
+      "inputs": ["活动库", "能力矩阵", "服务目录", "供需双方", "评价规则"],
+      "outputs": ["活动市场", "能力市场", "服务撮合", "评价与结算规则"],
+      "handoff_to": ["A10", "A27", "A20"]
+    },
+    {
+      "id": "A24",
+      "slug": "atlas_control_tower",
+      "name": "ATLAS Control Tower Agent",
+      "layer": "Control Tower",
+      "mission": "为企业生成五层联动控制塔。",
+      "use_when": "需要总览法人、经营、角色、空间、元素及经控状态时。",
+      "inputs": ["五层业务地图", "KPI", "风险", "活动状态", "资源状态"],
+      "outputs": ["五层健康度", "经控中心", "风险与建议", "经营全景图"],
+      "handoff_to": ["A02", "A12", "A18"]
+    },
+    {
+      "id": "A25",
+      "slug": "industry_migration",
+      "name": "Industry Migration Agent",
+      "layer": "Reuse",
+      "mission": "把已沉淀的行业模型迁移到另一个行业，减少重复梳理。",
+      "use_when": "需要把一个行业插件迁移到另一个行业时。",
+      "inputs": ["源行业插件", "目标行业背景", "目标行业特殊规则"],
+      "outputs": ["目标行业适配版本", "差异清单", "复用清单"],
+      "handoff_to": ["A01", "A21", "A29"]
+    },
+    {
+      "id": "A26",
+      "slug": "identity_credential",
+      "name": "Identity Credential Agent",
+      "layer": "Identity",
+      "mission": "管理身份、角色凭证、VC、PBT 和可信登录边界。",
+      "use_when": "需要判断某个人或 Agent 的身份、凭证、角色和用途限制时。",
+      "inputs": ["用户身份", "组织身份", "角色凭证", "目的绑定规则", "可验证凭证"],
+      "outputs": ["身份画像", "凭证状态", "可用角色", "用途限制", "凭证异常提醒"],
+      "handoff_to": ["A05", "A11", "A19"]
+    },
+    {
+      "id": "A27",
+      "slug": "activity_matching",
+      "name": "Activity Matching Agent",
+      "layer": "Matching",
+      "mission": "在活动找人、角色找活动、能力找需求之间做智能匹配。",
+      "use_when": "需要推荐谁接活动、哪个 Agent 执行、哪个服务满足需求时。",
+      "inputs": ["活动需求", "角色能力", "时间可用性", "权限边界", "评价和历史表现"],
+      "outputs": ["推荐角色或 Agent", "匹配理由", "风险提示", "接单/派单建议"],
+      "handoff_to": ["A05", "A08", "A10"]
+    },
+    {
+      "id": "A28",
+      "slug": "kpi_sla_monitor",
+      "name": "KPI SLA Monitor Agent",
+      "layer": "Monitoring",
+      "mission": "持续监控 Agent、活动和系统运行指标，识别预算、SLA、质量和公平性风险。",
+      "use_when": "需要健康状态、告警、预算燃尽、SLA 风险和门禁建议时。",
+      "inputs": ["KPI", "SLA", "延迟", "拒绝率", "预算燃尽", "异常事件"],
+      "outputs": ["健康状态", "告警等级", "门禁建议", "降级或暂停建议"],
+      "handoff_to": ["A12", "A16", "A18"]
+    },
+    {
+      "id": "A29",
+      "slug": "playbook_reuse",
+      "name": "Playbook Reuse Agent",
+      "layer": "Reuse",
+      "mission": "把已验证的业务方法、流程、策略和 Agent 组合沉淀成可复用剧本。",
+      "use_when": "需要把一次成功业务沉淀成下次可复制的剧本时。",
+      "inputs": ["成功案例", "活动库", "Agent 库", "KPI/SLA 结果", "行业差异"],
+      "outputs": ["Playbook", "适用条件", "复用步骤", "行业适配参数"],
+      "handoff_to": ["A21", "A25"]
+    },
+    {
+      "id": "A30",
+      "slug": "four_quadrant_experience",
+      "name": "Four-Quadrant Experience Agent",
+      "layer": "Experience",
+      "mission": "使用 4Q 体验范式评估能力、管理、体验和治理之间的偏差。",
+      "use_when": "需要诊断能力指标、成本约束、体验指标、安全治理之间的偏差时。",
+      "inputs": ["能力指标", "成本和资源约束", "体验指标", "安全和治理指标"],
+      "outputs": ["C-E 能力本质评估", "C-M 能力管理评估", "E-E 体验本质评估", "E-M 体验管理评估", "偏差诊断和迭代建议"],
+      "handoff_to": ["A15", "A16"]
+    },
+    {
+      "id": "A31",
+      "slug": "uiai_command_router",
+      "name": "UIAI Command Router Agent",
+      "layer": "Interface",
+      "mission": "把自然语言业务请求路由到正确视角、页面、Agent 和工具。",
+      "use_when": "用户用自然语言表达需求，需要决定调用哪个 Agent 或进入哪个系统模块时。",
+      "inputs": ["用户自然语言指令", "当前角色", "当前组织", "可用功能", "权限边界"],
+      "outputs": ["推荐入口", "推荐 Agent", "一键前往目标", "需要补充的信息"],
+      "handoff_to": ["A00", "A22", "A99"]
+    }
+  ]
+}
